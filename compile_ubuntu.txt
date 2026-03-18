@@ -1,0 +1,13 @@
+CXX = g++
+SRC = Mesh.cpp Object.cpp Voxel.cpp Camera.cpp Quaternion.cpp Engine.cpp Game.cpp main.cpp 
+INCLUDE = -I include -lSDL2 -lSDL2_image -lSDL2_mixer -lSDL2_ttf
+LIBS = -L lib -lmingw32 -lSDL2main 
+OUT = jeu
+
+# Règle par défaut (release)
+all:
+	$(CXX) $(SRC) -o $(OUT) $(INCLUDE)
+
+# Nettoyer les fichiers compilés
+clean:
+	del $(OUT).exe
